@@ -1055,3 +1055,25 @@ section { padding: 88px 0; }
 @media (prefers-reduced-motion: reduce) {
   .reveal, .cta-banner::before { opacity: 1 !important; transform: none !important; transition: none !important; animation: none !important; }
 }
+
+/* ---------- Town list (areas hub) ---------- */
+.town-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 10px;
+}
+.town-list a {
+  display: block;
+  padding: 10px 14px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--link);
+  font-weight: 500;
+  text-decoration: none;
+  transition: border-color 0.2s, color 0.2s;
+}
+.town-list a:hover { border-color: var(--accent); color: var(--accent); }
