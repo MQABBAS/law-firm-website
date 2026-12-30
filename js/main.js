@@ -241,3 +241,11 @@
     }
   }
 })();
+
+/* Record WhatsApp clicks as a Google tag event (shows in Google Ads once a conversion action is set up for it). */
+document.addEventListener("click", function (e) {
+  var a = e.target.closest && e.target.closest('a[href*="wa.me/447438306740"]');
+  if (a && typeof window.gtag === "function") {
+    window.gtag("event", "whatsapp_click", { page_path: location.pathname, link_text: (a.textContent || "").trim().slice(0, 60) });
+  }
+});
