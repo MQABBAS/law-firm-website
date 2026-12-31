@@ -1082,3 +1082,6 @@ section { padding: 88px 0; }
   transition: border-color 0.2s, color 0.2s;
 }
 .town-list a:hover { border-color: var(--accent); color: var(--accent); }
+
+.footer-langs a{color:var(--gold-400);text-decoration:underline;text-underline-offset:3px}
+.footer-langs a:hover{color:#fff}
