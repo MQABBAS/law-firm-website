@@ -1164,3 +1164,16 @@ section { padding: 88px 0; }
 .lt-num{font-size:2.6rem;font-weight:700;color:var(--navy-900)}.lt-num small{font-size:1.1rem;color:var(--text-muted)}
 .lt-review{padding-left:20px}.lt-review li{padding:10px 0;border-bottom:1px solid var(--gray-100)}
 .lt-review li.bad strong{color:#a3271a}
+
+/* ============ ADVISOR ============ */
+.pl-line{list-style:none;padding:0;margin:0;border-left:3px solid var(--gold-400);padding-left:22px}
+.pl-line li{position:relative;padding:0 0 20px}
+.pl-line li:before{content:"";position:absolute;left:-31px;top:4px;width:15px;height:15px;border-radius:50%;background:#fff;border:3px solid var(--gold-500)}
+.pl-line li.ok:before{border-color:#2e8b57}.pl-line li.bad:before{border-color:#c0392b}
+.pl-line li.past{opacity:.55}
+.pl-date{display:block;font-size:.85rem;font-weight:700;color:var(--gold-500);text-transform:uppercase;letter-spacing:.04em}
+.pl-line p{margin:4px 0 0;color:var(--text-muted);font-size:.95rem}
+.tool-check{display:flex;gap:10px;align-items:center;font-weight:500;margin:0 0 8px}
+.tool-check input{width:18px;height:18px;accent-color:var(--navy-700)}
+#assess textarea{font:inherit;padding:10px 12px;border:1px solid var(--gray-200);border-radius:8px;width:100%;min-height:130px;resize:vertical}
+#assess .tool-errors{display:none}
