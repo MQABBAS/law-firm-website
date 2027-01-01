@@ -1139,3 +1139,28 @@ section { padding: 88px 0; }
   .topbar,.site-header,.site-footer,.page-header,.cta-banner,.tool-noprint,.wa-btn,.faq-list,#faqs{display:none!important}
   .tool-card{box-shadow:none;border:0;padding:0}.tool-result{background:#fff;border:0}
 }
+
+/* ============ LITUK ============ */
+.lt-modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin:10px 0 18px}
+.lt-mode{border:1px solid var(--gray-100);border-radius:12px;padding:20px;background:var(--gray-50);display:flex;flex-direction:column;gap:10px}
+.lt-mode h3{margin:0}.lt-mode p{color:var(--text-muted);margin:0;flex:1}
+.lt-mode select{font:inherit;padding:10px 12px;border:1px solid var(--gray-200);border-radius:8px;background:#fff}
+.lt-top{display:flex;justify-content:space-between;align-items:center;font-weight:600;color:var(--navy-700);font-size:.92rem}
+.lt-timer{font-variant-numeric:tabular-nums}.lt-chip{background:var(--gold-100);color:var(--navy-800);padding:4px 10px;border-radius:999px;font-size:.82rem}
+.lt-bar{height:6px;background:var(--gray-100);border-radius:6px;margin:10px 0 20px;overflow:hidden}.lt-bar span{display:block;height:100%;background:var(--gold-500)}
+.lt-q{font-size:1.25rem;line-height:1.4;margin:0 0 16px}
+.lt-opts{display:grid;gap:10px}
+.lt-opt{text-align:left;font:inherit;padding:14px 16px;border:1.5px solid var(--gray-200);border-radius:10px;background:#fff;cursor:pointer;color:var(--text)}
+.lt-opt:hover:not([disabled]){border-color:var(--gold-400)}
+.lt-opt.picked{border-color:var(--navy-700);background:#eef3fa;font-weight:600}
+.lt-opt.right{border-color:#2e8b57;background:#e3f4ea}.lt-opt.wrong{border-color:#c0392b;background:#fdecea}
+.lt-opt[disabled]{cursor:default;color:var(--text)}
+.lt-explain{background:var(--gray-50);border-radius:8px;padding:12px 14px;margin:14px 0 0}
+.lt-nav{display:flex;justify-content:space-between;margin-top:20px}
+.lt-nav button[disabled]{opacity:.45;cursor:not-allowed}
+.lt-quit{border:0;background:none;color:var(--text-muted);text-decoration:underline;margin-top:14px;cursor:pointer;font:inherit;font-size:.88rem}
+.lt-score{display:flex;gap:18px;align-items:center;padding:18px;border-radius:12px;margin-bottom:10px}
+.lt-score.ok{background:#e3f4ea}.lt-score.bad{background:#fdecea}
+.lt-num{font-size:2.6rem;font-weight:700;color:var(--navy-900)}.lt-num small{font-size:1.1rem;color:var(--text-muted)}
+.lt-review{padding-left:20px}.lt-review li{padding:10px 0;border-bottom:1px solid var(--gray-100)}
+.lt-review li.bad strong{color:#a3271a}
