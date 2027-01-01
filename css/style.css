@@ -1177,3 +1177,18 @@ section { padding: 88px 0; }
 .tool-check input{width:18px;height:18px;accent-color:var(--navy-700)}
 #assess textarea{font:inherit;padding:10px 12px;border:1px solid var(--gray-200);border-radius:8px;width:100%;min-height:130px;resize:vertical}
 #assess .tool-errors{display:none}
+
+/* ============ 10-YEAR RULE ============ */
+.tool-badge.warn{background:#fff4dc;color:#8a5a00}
+.ty-q{border:0;padding:0;margin:0 0 18px}
+.ty-q legend{font-weight:600;color:var(--navy-900);margin-bottom:8px;padding:0}
+.ty-q label{display:flex;gap:10px;align-items:flex-start;font-weight:400;margin:0 0 6px;cursor:pointer}
+.ty-q input{margin-top:4px;accent-color:var(--navy-700)}
+.ty-q small{display:block;color:var(--text-muted);font-size:.85rem;margin:-2px 0 8px}
+.ty-countdown{display:inline-block;background:var(--navy-800);color:#fff;border-radius:999px;padding:8px 16px;font-size:.95rem;margin-bottom:18px}
+.ty-countdown strong{color:var(--gold-400)}
+.ten-year-note{border-left:3px solid var(--gold-500);background:var(--gold-100);padding:12px 14px;border-radius:0 8px 8px 0;font-size:.95rem}
+.ten-year-strip{background:var(--gold-100);border-bottom:1px solid var(--border)}
+.ten-year-strip .container{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding-top:16px;padding-bottom:16px}
+.ten-year-strip p{margin:0;color:var(--navy-900);flex:1 1 560px;font-size:.95rem}
+.ten-year-strip .container{padding-top:12px;padding-bottom:12px}

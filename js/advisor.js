@@ -49,7 +49,7 @@
     marvisit: ['Marriage visitor visa', 'For marrying in the UK and then leaving within six months. If you want to stay after the wedding, you need a fiancé(e) visa instead.', [G('marriage-visitor-visa-uk', 'Marriage visitor visa'), G('fiance-visa-uk-guide', 'Fiancé visa')]],
     medvisit: ['Visiting for private medical treatment', 'You need evidence of the treatment arranged and that you can pay for it.', [G('medical-treatment-visit-visa', 'Medical treatment visit')]],
     eta: ['Electronic Travel Authorisation (ETA)', 'Nationals who do not need a visa for short visits usually need an ETA before travelling.', [G('electronic-travel-authorisation-eta', 'ETA guide')]],
-    ilrsw: ['Indefinite leave to remain from Skilled Worker', 'Settlement rules for Skilled Workers are changing under the earned settlement reforms, with a longer qualifying period from 27 January 2027 and some exceptions. Check which rules apply to you and your absences.', [G('ilr-skilled-worker-5-years', 'Skilled Worker ILR'), G('earned-settlement-proposals-uk', 'Earned settlement changes')], 'ilr-absence-calculator.html', 'Check your absences'],
+    ilrsw: ['Indefinite leave to remain from Skilled Worker: the new 10-year rule', 'For Skilled Worker and Health and Care Worker settlement applications made on or after 27 January 2027, the standard qualifying period is 10 years instead of 5. A 5-year period is kept for some workers, including higher earners, certain public service roles at RQF 6 or above, and some health, care and education workers whose permission came from applications made before 12 May 2025. Applications made before 27 January 2027 are decided under the earlier rules.', [G('ilr-skilled-worker-5-years', 'Skilled Worker ILR: 5 or 10 years?'), G('earned-settlement-proposals-uk', 'Earned settlement: what has changed')], 'ten-year-ilr-rule-checker.html', 'Check if the 10-year rule applies to you'],
     ilrsp: ['Indefinite leave to remain as a partner', 'After five years on the partner route you can usually apply for ILR, meeting the relationship, financial, English and Life in the UK test requirements.', [G('spouse-visa-to-ilr-after-5-years', 'Spouse visa to ILR'), G('life-in-the-uk-test-guide', 'Life in the UK test')], 'life-in-the-uk-practice-test.html', 'Try the Life in the UK practice test'],
     ilrref: ['Settlement for refugees', 'Refugee leave granted for claims made from 2 March 2026 is 30 months. Routes to settlement for refugees are changing, so check the rules that apply to your grant.', [G('refugee-ilr-settlement-after-5-years', 'Refugee settlement')]],
     euss_ss: ['Moving from pre-settled to settled status', 'Many people are now moved to settled status automatically, but you should check your status and your continuous residence.', [G('pre-settled-to-settled-status', 'Pre-settled to settled status')]],
@@ -176,5 +176,34 @@
       window.open(WA + encodeURIComponent(lines.join('\n')), '_blank', 'noopener');
     });
   }
-  document.addEventListener('DOMContentLoaded', function () { finder(); planner(); assess(); });
+  /* ================= 10-YEAR RULE CHECKER ================= */
+  function tenyear() {
+    var form = document.getElementById('tenyear'); if (!form) return;
+    var out = form.querySelector('.tool-result'), cd = document.getElementById('ty-countdown');
+    var left = dn('2027-01-27') - todayN();
+    if (cd) cd.innerHTML = left > 0 ? '<strong>' + left + ' day' + (left === 1 ? '' : 's') + '</strong> until the 10-year rule starts on 27 January 2027' : 'The 10-year rule has applied since 27 January 2027';
+    function val(n) { var c = form.querySelector('input[name="' + n + '"]:checked'); return c ? c.value : ''; }
+    function show(n, on) { var el = form.querySelector('[data-q="' + n + '"]'); if (el) el.style.display = on ? '' : 'none'; }
+    function run() {
+      var route = val('route'), when = val('when'), ex = ['pay', 'pub', 'care'].map(val);
+      var after = left <= 0 || when === 'after';
+      show('when', route === 'sw' && left > 0); show('pay', route === 'sw' && after); show('pub', route === 'sw' && after); show('care', route === 'sw' && after);
+      var badge, title, text, msg;
+      if (!route) { out.innerHTML = '<p class="tool-hint">Answer the questions to see which settlement period is likely to apply to you.</p>'; return; }
+      if (route === 'other') { badge = 'ok'; title = 'The 10-year rule does not apply to your route yet'; text = 'The rules laid in December 2026 (HC 791) change settlement for the Skilled Worker route, including Health and Care Worker visas. Other routes, such as the partner route, Global Talent and refugee routes, are not changed by them, but the Government plans wider earned settlement changes, so check the rules before you apply.'; }
+      else if (route === 'dep') { badge = 'warn'; title = 'Your timing usually follows the worker\u2019s route'; text = 'Partners and children of Skilled Workers normally settle alongside or after the main worker, so whether the worker needs 5 or 10 years usually decides your timing too. Answer the questions for the worker, and check the rules for dependants before you apply.'; }
+      else if (!after && when === 'before') { badge = 'ok'; title = 'Apply before 27 January 2027 to use the earlier rules'; text = 'Applications made before 27 January 2027 are decided under the earlier rules, where the qualifying period is normally 5 years. If you already meet every requirement, including absences, English and the Life in the UK test, there is a strong case for applying before the deadline. Do not rush an application that is not ready: a refusal can cost more than waiting.'; }
+      else if (!after) { out.innerHTML = '<p class="tool-hint">Tell us when you expect to apply.</p>'; return; }
+      else if (ex.indexOf('yes') > -1) { badge = 'ok'; title = 'You may keep the 5-year route'; text = 'Your answers suggest you may fall within an exception to the 10-year rule. Each exception has detailed conditions, such as how your salary is calculated, which occupation codes count and when your earlier applications were made, so have your position checked before you apply.'; }
+      else if (ex.indexOf('') > -1) { out.innerHTML = '<p class="tool-hint">Answer the remaining questions to see your result.</p>'; return; }
+      else if (ex.indexOf('unsure') > -1) { badge = 'warn'; title = 'An exception might apply: get it checked'; text = 'You are not sure whether an exception applies. This is worth checking properly, because it can be the difference between settling after 5 years or 10. Send us your details and we will look at your salary, occupation code and visa history with you.'; }
+      else { badge = 'bad'; title = 'The 10-year qualifying period is likely to apply'; text = 'For Skilled Worker settlement applications made on or after 27 January 2027, the standard qualifying period is 10 years, and your answers do not suggest an exception. Check whether a pay rise, a change of role or another route, such as a partner visa, could give you an earlier path, and keep your visa extensions up to date in the meantime.'; }
+      var labels = { sw: 'Skilled Worker or Health and Care Worker', dep: 'dependant of a Skilled Worker', other: 'another route' };
+      msg = 'Hi Lexent Law Chamber, I used your 10-year ILR rule checker. Route: ' + labels[route] + (route === 'sw' ? '. Applying: ' + (when === 'before' ? 'before 27 January 2027' : 'on or after 27 January 2027') + (after ? '. Higher earner: ' + ex[0] + '. Public service RQF 6+ role: ' + ex[1] + '. Health, care or education worker from before 12 May 2025: ' + ex[2] : '') : '') + '. Result: ' + title + '. Could you check my case?';
+      out.innerHTML = '<span class="tool-badge ' + badge + '">Your likely position</span><h3 class="lt-q" style="margin-top:12px">' + esc(title) + '</h3><p>' + esc(text) + '</p><div class="trip-actions"><a class="btn btn-whatsapp" target="_blank" rel="noopener" href="' + WA + encodeURIComponent(msg) + '">Ask us to check my settlement date</a><a class="btn btn-outline btn-sm" href="immigration-timeline-planner.html">See my 5 and 10-year dates</a></div>';
+      track('ten_year_checker', { result: badge });
+    }
+    form.addEventListener('change', run); run();
+  }
+  document.addEventListener('DOMContentLoaded', function () { finder(); planner(); assess(); tenyear(); });
 })();
